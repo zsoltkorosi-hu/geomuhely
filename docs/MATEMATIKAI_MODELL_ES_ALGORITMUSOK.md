@@ -1,6 +1,6 @@
 # GeoMűhely — Matematikai modell, algoritmusok és elméleti háttér (Lektori dokumentáció)
 
-Ez a dokumentum a **GeoMűhely** (`v2.5.0`) matematikai alapjait, geometriai modelljeit, szerkesztési algoritmusait, numerikus stabilitási döntéseit és automatizált ellenőrzési módszereit foglalja össze szakmai lektorok (matematikusok, pedagógusok, szoftverarchitektek) számára.
+Ez a dokumentum a **GeoMűhely** (`v2.5.1`) matematikai alapjait, geometriai modelljeit, szerkesztési algoritmusait, numerikus stabilitási döntéseit és automatizált ellenőrzési módszereit foglalja össze szakmai lektorok (matematikusok, pedagógusok, szoftverarchitektek) számára.
 
 A rendszer matematikai magja keretrendszer-független, tiszta TypeScript modulokban él (`src/engine/`), és szigorúan el van választva a megjelenítési rétegtől (`GeometryCanvas`, `Viewport3D`, `SandboxWorkspace`).
 
@@ -211,6 +211,9 @@ A matematikai állítások regresszióját a [src/engine/__tests__/engine.test.t
 ---
 
 ## 8. Változásnapló (Matematikai modell)
+
+### `v2.5.1` (2026-12-10)
+- A matematikai modellek és algoritmusok változatlanok; a Cloudflare Workers Static Assets deploy konfiguráció (`wrangler.jsonc`, `.node-version`) került be.
 
 ### `v2.5.0` (2026-11-25)
 - **Fogalomgyűjtemény (`src/data/glossary.ts`):** 48 hivatalos magyar NAT geometriai definíció, jelölés és KaTeX képlet strukturált összekapcsolása a 46 interaktív modellel; Vitest tesztkészlet **20/20** tesztre bővítve a fogalomtár referenciális és LaTeX-escape ellenőrzésével.

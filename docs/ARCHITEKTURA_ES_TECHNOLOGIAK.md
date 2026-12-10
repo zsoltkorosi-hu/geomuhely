@@ -1,8 +1,8 @@
 # GeoMűhely — Rendszerarchitektúra és Felhasznált Technológiák
 
 > **Projekt:** GeoMűhely — Magyar NAT 2020 szerinti interaktív geometriai oktatóplatform (5–12. évfolyam) + dinamikus körző-vonalzó műhely  
-> **Aktuális verzió:** `v2.5.0` (46 interaktív NAT lecke + 48 fogalmas kereshető Fogalomgyűjtemény, production-ready)  
-> **Utolsó frissítés:** 2026-11-25  
+> **Aktuális verzió:** `v2.5.1` (Cloudflare Workers Static Assets `wrangler.jsonc` + automatikus deploy, 46 lecke, 48 fogalom)  
+> **Utolsó frissítés:** 2026-12-10  
 > **Matematikai modell és algoritmusok (lektorálási referencia):** [MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md](./MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md)
 
 ---
@@ -21,7 +21,7 @@
 | **PDF Generálás** | jsPDF (`jspdf`) | `^4.x` | Igény szerint (`await import('jspdf')`) betöltődő A4 fekvő PDF ábralap export |
 | **2D / 3D Grafika** | Natív SVG + `GeometryCanvas` & `Viewport3D` | — | Tűéles vektoros 2D/3D rajzolás (Painter's algorithm, Lambert-árnyékolás, 360° touch/egér forgatás, Rodrigues testháló-hajtogatás), teljes SVG/PDF export-kompatibilitás külső WebGL overhead nélkül |
 | **Tesztelés & CI/CD** | Vitest (`vitest`) + Oxlint + GitHub Actions + Dependabot | `^5.1.2` | 17 automatizált unit teszt, statikus kódelemzés, `npm audit` és automatikus függőség-figyelés |
-| **Production Deploy** | `public/_headers` + `Dockerfile` (`nginx:1.27-alpine`) | — | HSTS, szigorú CSP, immutable asset cache és 15 MB-os konténeres vagy CDN-es kiszolgálás |
+| **Production Deploy** | `wrangler.jsonc` + `public/_headers` + `Dockerfile` (`nginx:1.27-alpine`) | — | Cloudflare Workers Static Assets (SPA + Observability Logs & Traces + HSTS/CSP) és 15 MB-os Nginx konténer |
 | **Perzisztencia** | Browser `localStorage` + URL Hash | — | Haladás, téma és menünézet mentése backend nélkül (`progressStorage.ts`) |
 
 ---
@@ -155,6 +155,8 @@ src/
 
 ## 6. Architektúra változásnapló
 
+- **`v2.5.1` (2026-12-10) — Cloudflare Workers Static Assets (`wrangler.jsonc`) & `.node-version`:**
+  - Hozzáadva a `wrangler.jsonc` (`assets.directory: "./dist"`, `not_found_handling: "single-page-application"`, `observability` logs & traces) és `.node-version` (`22`), plusz a projekt-lokális `wrangler` `devDependency` az automatikus GitHub → Cloudflare Workers Builds deployhoz.
 - **`v2.5.0` (2026-11-25) — Lazy-loaded Fogalomgyűjtemény (`#glossary`):**
   - Új `src/data/glossary.ts` (48 NAT fogalom, definíció, jelölés, KaTeX képlet és közvetlen lecke-hivatkozás) és `React.lazy()`-val betöltött `GlossaryView.tsx` (kereső, 9 témakör, magyar A–Z szűrő, azonnali ugrás a vonatkozó leckékre).
   - Vitest lefedettség **20** tesztre bővítve (teljes fogalomtár ↔ lecke referenciális integritás-ellenőrzéssel).

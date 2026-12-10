@@ -4,7 +4,7 @@
 
 > **Elérés helyi futtatáskor:** `http://localhost:5173`  
 > **Támogatott eszközök:** Mobiltelefon, tablet (ujjal is kényelmesen!), laptop és asztali számítógép  
-> **Utolsó frissítés:** 2026-11-25 (`v2.5.0`)
+> **Utolsó frissítés:** 2026-12-10 (`v2.5.1`)
 
 ---
 
@@ -114,6 +114,7 @@ A jobb felső sarokban található **Sötét mód / Világos mód** gombbal bár
 
 ## 4. Újdonságok és fejlesztési történet
 
+- **v2.5.1 (2026-12-10) — Automatikus Cloudflare élesítés beállítva:** a projekt megkapta a Cloudflare Workers (`wrangler.jsonc`) és Node 22 (`.node-version`) konfigurációt, így minden frissítés automatikusan élesedik.
 - **v2.5.0 (2026-11-25) — Interaktív Fogalomgyűjtemény és Definíciók (`48` kulcsfogalom):** új, kereshető, kategória- és A–Z betűszűrős **Fogalomgyűjtemény** a bal oldali menüben és a kezdőlapon — minden definícióból és képletből egyetlen kattintással átugorhatsz a hozzá tartozó élő, animált 2D vagy 3D leckére!
 - **v2.4.0 (2026-11-25) — Új Bevezető rész: Geometriai alapfogalmak (46 lecke!):** 4 látványos, teljesen az alapoktól induló interaktív lecke a tananyag élén: **Pont, egyenes, félegyenes és szakasz** ($P \in e$ illeszkedéssel), **Metsző, párhuzamos és merőleges egyenesek**, **Szögek és fajtái** (mind a 7 szögfajta $0^\circ\text{–}360^\circ$ szögmérőn), valamint a **Síkidomok világa** (háromszögek, négyszögek, konvex–konkáv sokszögek és a kör)!
 - **v2.3.0 (2026-11-25) — 100% adatvédelmi és iskolai hálózat-kompatibilis kiadás:** minden betűtípus és erőforrás közvetlenül az alkalmazásból töltődik be (0 külső szerverhívás, 0 nyomkövető süti — zárt iskolai Wi-Fi-n és intraneten is működik!), valamint az oldal alján megjelent az **Adatvédelem & Impresszum** ablak egykattintásos *Helyi adatok törlése* gombbal.

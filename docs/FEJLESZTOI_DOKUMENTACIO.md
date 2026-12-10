@@ -3,7 +3,7 @@
 > **Projekt:** GeoMűhely — Magyar NAT 2020 szerinti interaktív geometriai webalkalmazás (5–12. évfolyam) + dinamikus körző-vonalzó szerkesztő homokozó  
 > **Gyökérkönyvtár:** `c:\Work\AI\geomuhely`  
 > **Utolsó frissítés:** 2026-11-25  
-> **Aktuális verzió:** `v2.5.0`  
+> **Aktuális verzió:** `v2.5.1`  
 > **Részletes architektúra és Mermaid diagramok:** [ARCHITEKTURA_ES_TECHNOLOGIAK.md](./ARCHITEKTURA_ES_TECHNOLOGIAK.md)  
 > **Matematikai modell és algoritmusok (Lektori dokumentáció):** [MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md](./MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md)
 
@@ -118,6 +118,11 @@ geomuhely/
 ---
 
 ## 4. Fejlesztési napló (Changelog)
+
+### `v2.5.1` — Cloudflare Workers Static Assets (`wrangler.jsonc`) és `.node-version` automatikus GitHub buildhez (2026-12-10)
+- **`wrangler.jsonc` & `.node-version`:**
+  - Hozzáadva a Cloudflare Workers Static Assets konfiguráció (`name: "geomuhely"`, `compatibility_date: "2026-12-10"`, `assets: { directory: "./dist", not_found_handling: "single-page-application" }`, `observability.enabled` és `observability.traces.enabled`), valamint a `.node-version` (`22`) a Cloudflare Workers Builds automatikus `main` push → `npm run build` → `npx wrangler deploy` folyamatához.
+  - Helyi `wrangler` `devDependency` hozzáadva a reprodukálható buildhez és `--dry-run` validáláshoz.
 
 ### `v2.5.0` — Interaktív Fogalomgyűjtemény és Definíciók (`#glossary`) közvetlen lecke-navigációval (2026-11-25)
 - **`src/data/glossary.ts` (48 kulcsfogalom 9 témakörben):**
