@@ -1,6 +1,6 @@
 # GeoMűhely — Interaktív Geometriai Műhely (NAT 5–12. évfolyam)
 
-Magyar nyelvű, interaktív 2D és 3D geometriai oktató webalkalmazás általános iskolás (Bevezető & 5–8. évf.) és középiskolás (9–12. évf.) tanulóknak — **46 interaktív leckével**, **48 kulcsfogalmas kereshető Fogalomgyűjteménnyel** és dinamikus körző-vonalzó **Szerkesztő Homokozóval**.
+Magyar nyelvű, interaktív 2D és 3D geometriai oktató webalkalmazás általános iskolás (Bevezető & 5–8. évf.) és középiskolás (9–12. évf.) tanulóknak — **46 interaktív leckével** (hétköznapi sztorikkal és élő küldetésekkel), **Játéksarokkal & 6 Felfedező Jelvénnyel**, **48 kulcsfogalmas kereshető Fogalomgyűjteménnyel** és dinamikus körző-vonalzó **Szerkesztő Homokozóval**.
 
 ## Dokumentáció
 

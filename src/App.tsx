@@ -4,15 +4,18 @@ import { HomeView } from './components/HomeView'
 import { LessonWorkspace } from './components/LessonWorkspace'
 import { PrivacyNoticeModal } from './components/PrivacyNoticeModal'
 import { Sidebar } from './components/Sidebar'
+import { computeEarnedBadgeIds, EMPTY_GAME_STATS, type GameStats } from './data/gamesData'
 import { getLessonById } from './data/lessons'
 import {
   clearAllLocalData,
   loadCompletedLessons,
   loadCompletedMissions,
   loadDarkMode,
+  loadGameStats,
   saveCompletedLessons,
   saveCompletedMissions,
   saveDarkMode,
+  saveGameStats,
 } from './services/storage/progressStorage'
 
 const SandboxWorkspace = lazy(() =>
@@ -21,11 +24,15 @@ const SandboxWorkspace = lazy(() =>
 const GlossaryView = lazy(() =>
   import('./components/GlossaryView').then((m) => ({ default: m.GlossaryView }))
 )
+const GamesView = lazy(() =>
+  import('./components/GamesView').then((m) => ({ default: m.GamesView }))
+)
 
 type RouteState =
   | { view: 'home'; lessonId: null }
   | { view: 'sandbox'; lessonId: null }
   | { view: 'glossary'; lessonId: null }
+  | { view: 'games'; lessonId: null }
   | { view: 'lesson'; lessonId: string }
 
 function readInitialRoute(): RouteState {
@@ -33,6 +40,7 @@ function readInitialRoute(): RouteState {
   if (hash === 'home' || !hash) return { view: 'home', lessonId: null }
   if (hash === 'sandbox') return { view: 'sandbox', lessonId: null }
   if (hash === 'glossary') return { view: 'glossary', lessonId: null }
+  if (hash === 'games') return { view: 'games', lessonId: null }
   if (getLessonById(hash)) return { view: 'lesson', lessonId: hash }
   return { view: 'home', lessonId: null }
 }
@@ -45,6 +53,7 @@ export default function App() {
   const [completedMissionIds, setCompletedMissionIds] = useState<string[]>(() =>
     loadCompletedMissions()
   )
+  const [gameStats, setGameStats] = useState<GameStats>(() => loadGameStats())
   const [darkMode, setDarkMode] = useState<boolean>(() => loadDarkMode())
 
   useEffect(() => {
@@ -54,6 +63,10 @@ export default function App() {
   useEffect(() => {
     saveCompletedMissions(completedMissionIds)
   }, [completedMissionIds])
+
+  useEffect(() => {
+    saveGameStats(gameStats)
+  }, [gameStats])
 
   useEffect(() => {
     saveDarkMode(darkMode)
@@ -93,6 +106,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const selectGames = () => {
+    setRoute({ view: 'games', lessonId: null })
+    window.history.replaceState(null, '', '#games')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const markCompleted = (id: string) => {
     setCompletedIds((prev) => (prev.includes(id) ? prev : [...prev, id]))
   }
@@ -116,8 +135,15 @@ export default function App() {
     clearAllLocalData()
     setCompletedIds([])
     setCompletedMissionIds([])
+    setGameStats({ ...EMPTY_GAME_STATS })
     setDarkMode(false)
   }
+
+  const earnedBadgeCount = computeEarnedBadgeIds({
+    completedLessons: completedIds,
+    completedMissions: completedMissionIds,
+    gameStats,
+  }).length
 
   const activeLesson =
     route.view === 'lesson' ? getLessonById(route.lessonId) ?? null : null
@@ -132,12 +158,14 @@ export default function App() {
         activeView={route.view}
         activeLessonId={route.lessonId}
         completedIds={completedIds}
+        earnedBadgeCount={earnedBadgeCount}
         darkMode={darkMode}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         onSelectHome={selectHome}
         onSelectSandbox={selectSandbox}
         onSelectGlossary={selectGlossary}
+        onSelectGames={selectGames}
         onSelectLesson={selectLesson}
       />
 
@@ -226,6 +254,23 @@ export default function App() {
                 onSelectLesson={selectLesson}
               />
             </Suspense>
+          ) : route.view === 'games' ? (
+            <Suspense
+              fallback={
+                <div className="mx-auto max-w-6xl px-6 py-16 text-center text-sm text-slate-500">
+                  Játéksarok betöltése...
+                </div>
+              }
+            >
+              <GamesView
+                darkMode={darkMode}
+                completedLessons={completedIds}
+                completedMissions={completedMissionIds}
+                gameStats={gameStats}
+                onUpdateGameStats={setGameStats}
+                onSelectLesson={selectLesson}
+              />
+            </Suspense>
           ) : activeLesson ? (
             <LessonWorkspace
               key={activeLesson.id}
@@ -245,6 +290,7 @@ export default function App() {
               onSelectLesson={selectLesson}
               onSelectSandbox={selectSandbox}
               onSelectGlossary={selectGlossary}
+              onSelectGames={selectGames}
             />
           )}
         </main>

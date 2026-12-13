@@ -3,7 +3,7 @@
 > **Projekt:** GeoMűhely — Magyar NAT 2020 szerinti interaktív geometriai webalkalmazás (5–12. évfolyam) + dinamikus körző-vonalzó szerkesztő homokozó  
 > **Gyökérkönyvtár:** `c:\Work\AI\geomuhely`  
 > **Utolsó frissítés:** 2026-11-25  
-> **Aktuális verzió:** `v2.6.0`  
+> **Aktuális verzió:** `v2.7.0`  
 > **Részletes architektúra és Mermaid diagramok:** [ARCHITEKTURA_ES_TECHNOLOGIAK.md](./ARCHITEKTURA_ES_TECHNOLOGIAK.md)  
 > **Matematikai modell és algoritmusok (Lektori dokumentáció):** [MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md](./MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md)
 
@@ -118,6 +118,15 @@ geomuhely/
 ---
 
 ## 4. Fejlesztési napló (Changelog)
+
+### `v2.7.0` — Játékos tanulás 2. kör: Játéksarok (`#games`) 3 mini-játékkal és 6 Felfedező Jelvénnyel (2026-12-13)
+- **`src/data/gamesData.ts` & `src/components/GamesView.tsx` (Lazy-loaded `#games` modul):**
+  - **1. Szög-saccoló bajnokság:** 5 körös, $5^\circ\text{–}355^\circ$ SVG szög-becslő játék azonnali vizuális összehasonlító vonallal és pontozással (`scoreAngleGuess`, max. 500 pont + rekordmentés).
+  - **2. „Ki vagyok én?” Alakzat-nyomozó:** 10 geometriai rejtély 3 fokozatosan kérhető nyommal (100 / 70 / 45 pont) és közvetlen *„Nézd meg a leckében”* ugrógombbal.
+  - **3. Tippelj, mielőtt kihajtod! (Testháló-kitaláló 2D → 3D):** 6 vektoros 2D kiterített testháló-rejtvény (kocka, téglatest, négyoldalú gúla, henger, háromoldalú hasáb, tetraéder) *„Próbáld ki 3D-ben!”* linkkel.
+  - **6 gyűjthető Felfedező Jelvény (`EXPLORER_BADGES`):** *Alapok Felfedezője, Szögvadász, Területmester, 3D Építész, Aranymetsző, Geometria Bajnok* — a teljesített leckék, küldetések és játékrekordok alapján automatikusan kioldva.
+- **`progressStorage.ts`, `App.tsx`, `Sidebar.tsx`, `HomeView.tsx`:** Szanitizált `geomuhely-games-v1` rekordmentés (`sanitizeGameStats`), `#games` lazy útvonal, *Játéksarok* menüpont jelvény-számlálóval (`🏆 x/6`) és kezdőlap gyorsgomb.
+- **Vitest tesztek:** 24 automatizált unit teszt (szög-saccoló pontozás, nyomozó/testháló link-integritás, jelvény-számítás és rekord-szanitizálás).
 
 ### `v2.6.0` — Játékos tanulás 1. kör: Hétköznapi sztori-kártyák és élő, automatikusan ellenőrzött küldetések mind a 46 leckéhez (2026-12-13)
 - **`src/data/playfulGuides.ts` (46 hétköznapi sztori + ~93 élő interaktív küldetés):**

@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import {
+  computeEarnedBadgeIds,
+  DETECTIVE_RIDDLES,
+  EMPTY_GAME_STATS,
+  NET_CHALLENGES,
+  scoreAngleGuess,
+} from '../../data/gamesData'
 import { GLOSSARY_ENTRIES } from '../../data/glossary'
 import { getLessonById, LESSONS } from '../../data/lessons'
 import { NAT_3D_LESSONS } from '../../data/lessons/nat3dSolids'
@@ -10,6 +17,7 @@ import { computeZoomAroundPoint } from '../../hooks/useCanvasZoom'
 import {
   sanitizeCompletedLessons,
   sanitizeCompletedMissions,
+  sanitizeGameStats,
 } from '../../services/storage/progressStorage'
 import { math2d, math3d, solver } from '../index'
 
@@ -395,5 +403,40 @@ describe('Playful real-world stories & live interactive missions', () => {
         42,
       ])
     ).toEqual(['angles-and-types:ang-90'])
+  })
+})
+
+describe('Games Arcade & Explorer Badges (Játéksarok)', () => {
+  it('scores angle estimation tiers accurately', () => {
+    expect(scoreAngleGuess(90, 92).points).toBe(100)
+    expect(scoreAngleGuess(120, 126).points).toBe(80)
+    expect(scoreAngleGuess(60, 72).points).toBe(55)
+    expect(scoreAngleGuess(180, 200).points).toBe(30)
+    expect(scoreAngleGuess(45, 95).points).toBe(10)
+  })
+
+  it('links all detective riddles and 3D net challenges to valid lessons and computes badges safely', () => {
+    for (const r of DETECTIVE_RIDDLES) {
+      expect(getLessonById(r.lessonId), `Invalid lesson "${r.lessonId}" in riddle "${r.id}"`).toBeDefined()
+    }
+    for (const n of NET_CHALLENGES) {
+      expect(getLessonById(n.lessonId), `Invalid lesson "${n.lessonId}" in net "${n.id}"`).toBeDefined()
+    }
+
+    const earned = computeEarnedBadgeIds({
+      completedLessons: ['angles-and-types', 'golden-inner'],
+      completedMissions: ['cube-net-3d:cube-flat', 'cuboid-net-3d:cub-flat', 'pyramid-net-3d:pyr-flat'],
+      gameStats: { angleBest: 420, detectiveBest: 700, netBest: 500, gamesPlayed: 3 },
+    })
+    expect(earned).toContain('badge-angle')
+    expect(earned).toContain('badge-3d')
+    expect(earned).toContain('badge-golden')
+    expect(earned).toContain('badge-champion')
+
+    expect(sanitizeGameStats({ angleBest: 9999, detectiveBest: -5, netBest: 'bad', gamesPlayed: 4.9 })).toEqual({
+      ...EMPTY_GAME_STATS,
+      angleBest: 500,
+      gamesPlayed: 4,
+    })
   })
 })

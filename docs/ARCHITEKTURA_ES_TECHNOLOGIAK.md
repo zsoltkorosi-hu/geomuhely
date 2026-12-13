@@ -1,7 +1,7 @@
 # GeoMűhely — Rendszerarchitektúra és Felhasznált Technológiák
 
 > **Projekt:** GeoMűhely — Magyar NAT 2020 szerinti interaktív geometriai oktatóplatform (5–12. évfolyam) + dinamikus körző-vonalzó műhely  
-> **Aktuális verzió:** `v2.6.0` (46 lecke hétköznapi sztorikkal & élő küldetésekkel, 48 fogalmas Fogalomgyűjtemény, Cloudflare Workers)  
+> **Aktuális verzió:** `v2.7.0` (46 lecke sztorikkal & küldetésekkel, 48 fogalom, Játéksarok 3 mini-játékkal & 6 jelvénnyel)  
 > **Utolsó frissítés:** 2026-12-13  
 > **Matematikai modell és algoritmusok (lektorálási referencia):** [MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md](./MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md)
 
@@ -39,6 +39,7 @@ flowchart TD
         LessonUI["LessonWorkspace.tsx (Lejátszó, Bizonyítás, Kvíz, Fullscreen)"]
         SandboxUI["SandboxWorkspace.tsx (Lazy-loaded Homokozó)"]
         GlossaryUI["GlossaryView.tsx (Lazy-loaded Fogalomgyűjtemény)"]
+        GamesUI["GamesView.tsx (Lazy-loaded Játéksarok & Jelvények)"]
         Canvas2D["GeometryCanvas.tsx (2D SVG + Zoom/Pan + getScreenCTM)"]
         View3D["Viewport3D.tsx (3D Orbit + Zoom + Mélységrendezés + Árnyékolás)"]
         ZoomHook["hooks/useCanvasZoom.ts (Ctrl+Wheel & viewBox Zoom/Pan)"]
@@ -67,6 +68,7 @@ flowchart TD
     App --> LessonUI
     App -.->|"React.lazy()"| SandboxUI
     App -.->|"React.lazy()"| GlossaryUI
+    App -.->|"React.lazy()"| GamesUI
     App --> Storage
 
     Home --> Canvas2D
@@ -155,6 +157,8 @@ src/
 
 ## 6. Architektúra változásnapló
 
+- **`v2.7.0` (2026-12-13) — Lazy-loaded Játéksarok (`#games`) & Felfedező Jelvények:**
+  - Új `src/data/gamesData.ts` (szög-saccoló pontozó, 10 alakzat-nyomozó rejtély, 6 testháló-rejtvény, 6 jelvény-szabály) és `React.lazy()`-val betöltött `GamesView.tsx`, plusz szanitizált `geomuhely-games-v1` rekordtárolás. Vitest tesztkészlet **24** tesztre bővítve.
 - **`v2.6.0` (2026-12-13) — Játékos tanulás 1. kör (Sztori-kártyák & Élő Küldetés-motor):**
   - Új központi tartalom- és predikátum-modul (`src/data/playfulGuides.ts`) és `LessonPlayfulCard.tsx` komponens mind a 46 leckéhez, szanitizált `localStorage` mentéssel (`geomuhely-missions-v1`). Vitest tesztkészlet **22** tesztre bővítve.
 - **`v2.5.1` (2026-12-10) — Cloudflare Workers Static Assets (`wrangler.jsonc`) & `.node-version`:**

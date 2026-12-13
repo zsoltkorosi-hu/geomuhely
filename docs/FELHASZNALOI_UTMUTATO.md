@@ -4,7 +4,7 @@
 
 > **Elérés helyi futtatáskor:** `http://localhost:5173`  
 > **Támogatott eszközök:** Mobiltelefon, tablet (ujjal is kényelmesen!), laptop és asztali számítógép  
-> **Utolsó frissítés:** 2026-12-13 (`v2.6.0`)
+> **Utolsó frissítés:** 2026-12-13 (`v2.7.0`)
 
 ---
 
@@ -114,6 +114,7 @@ A jobb felső sarokban található **Sötét mód / Világos mód** gombbal bár
 
 ## 4. Újdonságok és fejlesztési történet
 
+- **v2.7.0 (2026-12-13) — Játékos tanulás 2. kör: Játéksarok & Felfedező Jelvények!** Új **Játéksarok** menüpont 3 szórakoztató mini-játékkal (**Szög-saccoló bajnokság**, **„Ki vagyok én?” Alakzat-nyomozó** és **Testháló-kitaláló 2D → 3D**), saját rekordmentéssel és **6 gyűjthető Felfedező Jelvénnyel** (🧭, 📐, 🟩, 🧊, ✨, 🏆)!
 - **v2.6.0 (2026-12-13) — Játékos tanulás 1. kör (Hétköznapi sztorik + Élő küldetések!):** mind a 46 lecke tetején megjelent egy színes, gyerekbarát **„Hol látod a való életben?”** történet (pizzaszelet, kutyafuttató-kerítés, konzervcímke, zseblámpa fénykúpja stb.) és **élő „Próbáld ki az ábrán!” küldetések**, amelyeket a program automatikusan érzékel, kipipál és elment, amint teljesíted őket a rajztáblán!
 - **v2.5.1 (2026-12-10) — Automatikus Cloudflare élesítés beállítva:** a projekt megkapta a Cloudflare Workers (`wrangler.jsonc`) és Node 22 (`.node-version`) konfigurációt, így minden frissítés automatikusan élesedik.
 - **v2.5.0 (2026-11-25) — Interaktív Fogalomgyűjtemény és Definíciók (`48` kulcsfogalom):** új, kereshető, kategória- és A–Z betűszűrős **Fogalomgyűjtemény** a bal oldali menüben és a kezdőlapon — minden definícióból és képletből egyetlen kattintással átugorhatsz a hozzá tartozó élő, animált 2D vagy 3D leckére!

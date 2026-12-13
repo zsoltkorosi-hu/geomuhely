@@ -1,5 +1,8 @@
+import { EMPTY_GAME_STATS, type GameStats } from '../../data/gamesData'
+
 const STORAGE_COMPLETED_KEY = 'geomuhely-completed-v1'
 const STORAGE_MISSIONS_KEY = 'geomuhely-missions-v1'
+const STORAGE_GAMES_KEY = 'geomuhely-games-v1'
 const STORAGE_THEME_KEY = 'geomuhely-dark-v1'
 const STORAGE_MENU_MODE_KEY = 'geomuhely-menu-mode-v1'
 const VALID_LESSON_ID_RE = /^[a-z0-9-]{1,64}$/
@@ -31,6 +34,22 @@ export function sanitizeCompletedMissions(raw: unknown): string[] {
     }
   }
   return Array.from(unique)
+}
+
+function clampSafeScore(val: unknown, max: number): number {
+  if (typeof val !== 'number' || !Number.isFinite(val) || val < 0) return 0
+  return Math.min(max, Math.floor(val))
+}
+
+export function sanitizeGameStats(raw: unknown): GameStats {
+  if (!raw || typeof raw !== 'object') return { ...EMPTY_GAME_STATS }
+  const obj = raw as Record<string, unknown>
+  return {
+    angleBest: clampSafeScore(obj.angleBest, 500),
+    detectiveBest: clampSafeScore(obj.detectiveBest, 1000),
+    netBest: clampSafeScore(obj.netBest, 600),
+    gamesPlayed: clampSafeScore(obj.gamesPlayed, 10000),
+  }
 }
 
 export function loadCompletedLessons(): string[] {
@@ -69,6 +88,24 @@ export function saveCompletedMissions(keys: string[]): void {
   }
 }
 
+export function loadGameStats(): GameStats {
+  try {
+    const raw = localStorage.getItem(STORAGE_GAMES_KEY)
+    if (!raw) return { ...EMPTY_GAME_STATS }
+    return sanitizeGameStats(JSON.parse(raw))
+  } catch {
+    return { ...EMPTY_GAME_STATS }
+  }
+}
+
+export function saveGameStats(stats: GameStats): void {
+  try {
+    localStorage.setItem(STORAGE_GAMES_KEY, JSON.stringify(sanitizeGameStats(stats)))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 export function loadDarkMode(): boolean {
   try {
     return localStorage.getItem(STORAGE_THEME_KEY) === 'true'
@@ -89,6 +126,7 @@ export function clearAllLocalData(): void {
   try {
     localStorage.removeItem(STORAGE_COMPLETED_KEY)
     localStorage.removeItem(STORAGE_MISSIONS_KEY)
+    localStorage.removeItem(STORAGE_GAMES_KEY)
     localStorage.removeItem(STORAGE_THEME_KEY)
     localStorage.removeItem(STORAGE_MENU_MODE_KEY)
   } catch {

@@ -1,6 +1,6 @@
 # GeoMűhely — Matematikai modell, algoritmusok és elméleti háttér (Lektori dokumentáció)
 
-Ez a dokumentum a **GeoMűhely** (`v2.6.0`) matematikai alapjait, geometriai modelljeit, szerkesztési algoritmusait, numerikus stabilitási döntéseit és automatizált ellenőrzési módszereit foglalja össze szakmai lektorok (matematikusok, pedagógusok, szoftverarchitektek) számára.
+Ez a dokumentum a **GeoMűhely** (`v2.7.0`) matematikai alapjait, geometriai modelljeit, szerkesztési algoritmusait, numerikus stabilitási döntéseit és automatizált ellenőrzési módszereit foglalja össze szakmai lektorok (matematikusok, pedagógusok, szoftverarchitektek) számára.
 
 A rendszer matematikai magja keretrendszer-független, tiszta TypeScript modulokban él (`src/engine/`), és szigorúan el van választva a megjelenítési rétegtől (`GeometryCanvas`, `Viewport3D`, `SandboxWorkspace`).
 
@@ -211,6 +211,9 @@ A matematikai állítások regresszióját a [src/engine/__tests__/engine.test.t
 ---
 
 ## 8. Változásnapló (Matematikai modell)
+
+### `v2.7.0` (2026-12-13)
+- **Játéksarok pontozási és jelvény-modell (`src/data/gamesData.ts`):** lépcsőzetes szögbecslési hibatolerancia-függvény (`scoreAngleGuess`: $\Delta\alpha \le 3^\circ \to 100$, $\le 8^\circ \to 80$, $\le 15^\circ \to 55$, $\le 25^\circ \to 30$, $>25^\circ \to 10$), valamint determinisztikus jelvény-kiértékelés (`computeEarnedBadgeIds`). Vitest lefedettség **24/24** tesztre bővítve.
 
 ### `v2.6.0` (2026-12-13)
 - **Élő geometriai küldetés-predikátumok (`src/data/playfulGuides.ts`):** a 2D/3D jelenetek kiszámolt állapotára épülő determinisztikus ellenőrző predikátumok (`MissionCheckContext`: pontos $90^\circ$-os derékszög, $180^\circ<\alpha<360^\circ$ homorúszög, $P\in e$ illeszkedés, merőleges/párhuzamos egyenesek, konkáv sokszög, négyzet/rombusz feltétel, $0\%/100\%$ 3D kiterítés, kör/hiperbola kúpszeletek). Vitest lefedettség **22/22** tesztre bővítve.

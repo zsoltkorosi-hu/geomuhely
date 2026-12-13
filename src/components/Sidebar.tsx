@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronRight,
   Compass,
+  Gamepad2,
   GraduationCap,
   Home,
   Layers,
@@ -18,20 +19,23 @@ import {
 import { useEffect, useMemo, useState } from 'react'
 import { CATEGORIES } from '../data/categories'
 import { LESSON_TOPIC_MAP, TOPIC_GROUPS } from '../data/curriculumMap'
+import { EXPLORER_BADGES } from '../data/gamesData'
 import { GLOSSARY_ENTRIES } from '../data/glossary'
 import { LESSONS } from '../data/lessons'
 import type { Category, Lesson, SchoolStage } from '../types/geometry'
 
 interface SidebarProps {
-  activeView: 'home' | 'sandbox' | 'glossary' | 'lesson'
+  activeView: 'home' | 'sandbox' | 'glossary' | 'games' | 'lesson'
   activeLessonId: string | null
   completedIds: string[]
+  earnedBadgeCount: number
   darkMode: boolean
   mobileOpen: boolean
   onCloseMobile: () => void
   onSelectHome: () => void
   onSelectSandbox: () => void
   onSelectGlossary: () => void
+  onSelectGames: () => void
   onSelectLesson: (id: string) => void
 }
 
@@ -72,12 +76,14 @@ export function Sidebar({
   activeView,
   activeLessonId,
   completedIds,
+  earnedBadgeCount,
   darkMode,
   mobileOpen,
   onCloseMobile,
   onSelectHome,
   onSelectSandbox,
   onSelectGlossary,
+  onSelectGames,
   onSelectLesson,
 }: SidebarProps) {
   const [query, setQuery] = useState('')
@@ -346,6 +352,31 @@ export function Sidebar({
           </span>
           <span className="rounded-md bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-bold text-violet-700 dark:text-violet-300">
             {GLOSSARY_ENTRIES.length}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            onSelectGames()
+            onCloseMobile()
+          }}
+          className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-all ${
+            activeView === 'games'
+              ? darkMode
+                ? 'bg-amber-500/15 text-amber-300 ring-1 ring-amber-500/35'
+                : 'bg-amber-50 text-amber-900 ring-1 ring-amber-300/80 shadow-xs'
+              : darkMode
+                ? 'text-slate-300 hover:bg-slate-800/80'
+                : 'text-slate-700 hover:bg-stone-200/60'
+          }`}
+        >
+          <span className="flex items-center gap-2.5">
+            <Gamepad2 className="h-4 w-4 shrink-0 text-amber-500" />
+            <span>Játéksarok</span>
+          </span>
+          <span className="rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
+            🏆 {earnedBadgeCount}/{EXPLORER_BADGES.length}
           </span>
         </button>
 

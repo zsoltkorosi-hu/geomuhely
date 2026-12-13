@@ -3,6 +3,7 @@ import {
   BookMarked,
   BookOpenText,
   CheckCircle2,
+  Gamepad2,
   GraduationCap,
   Hand,
   Lightbulb,
@@ -24,6 +25,7 @@ interface HomeViewProps {
   onSelectLesson: (id: string) => void
   onSelectSandbox: () => void
   onSelectGlossary: () => void
+  onSelectGames: () => void
 }
 
 const ACCENT_BADGE: Record<Category['accent'], string> = {
@@ -171,6 +173,7 @@ export function HomeView({
   onSelectLesson,
   onSelectSandbox,
   onSelectGlossary,
+  onSelectGames,
 }: HomeViewProps) {
   const [stageFilter, setStageFilter] = useState<'all' | SchoolStage>('all')
   const [gradeFilter, setGradeFilter] = useState<string>('all')
@@ -305,6 +308,14 @@ export function HomeView({
               <School className="h-4 w-4" />
               Kezdés: Alapfogalmak
               <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onSelectGames}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 min-h-[42px] text-sm font-bold text-white shadow-sm shadow-amber-500/25 hover:bg-amber-400 transition-colors"
+            >
+              <Gamepad2 className="h-4 w-4" />
+              Játéksarok &amp; Jelvények
             </button>
             <button
               type="button"
