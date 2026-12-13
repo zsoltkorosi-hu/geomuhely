@@ -3,7 +3,7 @@
 > **Projekt:** GeoMűhely — Magyar NAT 2020 szerinti interaktív geometriai webalkalmazás (5–12. évfolyam) + dinamikus körző-vonalzó szerkesztő homokozó  
 > **Gyökérkönyvtár:** `c:\Work\AI\geomuhely`  
 > **Utolsó frissítés:** 2026-11-25  
-> **Aktuális verzió:** `v2.5.1`  
+> **Aktuális verzió:** `v2.6.0`  
 > **Részletes architektúra és Mermaid diagramok:** [ARCHITEKTURA_ES_TECHNOLOGIAK.md](./ARCHITEKTURA_ES_TECHNOLOGIAK.md)  
 > **Matematikai modell és algoritmusok (Lektori dokumentáció):** [MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md](./MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md)
 
@@ -118,6 +118,15 @@ geomuhely/
 ---
 
 ## 4. Fejlesztési napló (Changelog)
+
+### `v2.6.0` — Játékos tanulás 1. kör: Hétköznapi sztori-kártyák és élő, automatikusan ellenőrzött küldetések mind a 46 leckéhez (2026-12-13)
+- **`src/data/playfulGuides.ts` (46 hétköznapi sztori + ~93 élő interaktív küldetés):**
+  - Minden egyes leckéhez közérthető, gyerekek világából vett valós életbeli felvezető példa (*„Hol látod a való életben?”* — pizzaszelet, kutyafuttató-kerítés, lézerpointer, konzervcímke, piramis, Wi-Fi hatótáv, zseblámpa fénykúpja stb.) és valós idejű `check(ctx)` predikátumokkal figyelt *„Próbáld ki az ábrán!”* küldetések.
+- **`src/components/LessonPlayfulCard.tsx` & `LessonWorkspace.tsx`:**
+  - Kéthasábos játékos kártya a rajztábla fölött, amely pont-húzás (`hasMovedPoint`), csúszka-mozgatás (`hasMovedSlider`), élő mérések és lépés-lejátszás alapján azonnal kipipálja a teljesített küldetéseket és csillaggal jelzi a kész állapotot (*„Küldetés kész!”*).
+- **`src/services/storage/progressStorage.ts` & `App.tsx`:**
+  - Új `geomuhely-missions-v1` `localStorage` kulcs (`sanitizeCompletedMissions` regex-validálással) és integrálás a GDPR `clearAllLocalData()` törlésbe.
+- **Vitest tesztek:** 22 automatizált unit teszt (mind a 46 lecke sztori/küldetés lefedettsége, élő predikátumok és tároló-szanitizálás).
 
 ### `v2.5.1` — Cloudflare Workers Static Assets (`wrangler.jsonc`) és `.node-version` automatikus GitHub buildhez (2026-12-10)
 - **`wrangler.jsonc` & `.node-version`:**

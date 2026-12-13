@@ -1,6 +1,6 @@
 # GeoMűhely — Matematikai modell, algoritmusok és elméleti háttér (Lektori dokumentáció)
 
-Ez a dokumentum a **GeoMűhely** (`v2.5.1`) matematikai alapjait, geometriai modelljeit, szerkesztési algoritmusait, numerikus stabilitási döntéseit és automatizált ellenőrzési módszereit foglalja össze szakmai lektorok (matematikusok, pedagógusok, szoftverarchitektek) számára.
+Ez a dokumentum a **GeoMűhely** (`v2.6.0`) matematikai alapjait, geometriai modelljeit, szerkesztési algoritmusait, numerikus stabilitási döntéseit és automatizált ellenőrzési módszereit foglalja össze szakmai lektorok (matematikusok, pedagógusok, szoftverarchitektek) számára.
 
 A rendszer matematikai magja keretrendszer-független, tiszta TypeScript modulokban él (`src/engine/`), és szigorúan el van választva a megjelenítési rétegtől (`GeometryCanvas`, `Viewport3D`, `SandboxWorkspace`).
 
@@ -211,6 +211,9 @@ A matematikai állítások regresszióját a [src/engine/__tests__/engine.test.t
 ---
 
 ## 8. Változásnapló (Matematikai modell)
+
+### `v2.6.0` (2026-12-13)
+- **Élő geometriai küldetés-predikátumok (`src/data/playfulGuides.ts`):** a 2D/3D jelenetek kiszámolt állapotára épülő determinisztikus ellenőrző predikátumok (`MissionCheckContext`: pontos $90^\circ$-os derékszög, $180^\circ<\alpha<360^\circ$ homorúszög, $P\in e$ illeszkedés, merőleges/párhuzamos egyenesek, konkáv sokszög, négyzet/rombusz feltétel, $0\%/100\%$ 3D kiterítés, kör/hiperbola kúpszeletek). Vitest lefedettség **22/22** tesztre bővítve.
 
 ### `v2.5.1` (2026-12-10)
 - A matematikai modellek és algoritmusok változatlanok; a Cloudflare Workers Static Assets deploy konfiguráció (`wrangler.jsonc`, `.node-version`) került be.

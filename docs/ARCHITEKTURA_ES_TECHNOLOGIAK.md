@@ -1,8 +1,8 @@
 # GeoMűhely — Rendszerarchitektúra és Felhasznált Technológiák
 
 > **Projekt:** GeoMűhely — Magyar NAT 2020 szerinti interaktív geometriai oktatóplatform (5–12. évfolyam) + dinamikus körző-vonalzó műhely  
-> **Aktuális verzió:** `v2.5.1` (Cloudflare Workers Static Assets `wrangler.jsonc` + automatikus deploy, 46 lecke, 48 fogalom)  
-> **Utolsó frissítés:** 2026-12-10  
+> **Aktuális verzió:** `v2.6.0` (46 lecke hétköznapi sztorikkal & élő küldetésekkel, 48 fogalmas Fogalomgyűjtemény, Cloudflare Workers)  
+> **Utolsó frissítés:** 2026-12-13  
 > **Matematikai modell és algoritmusok (lektorálási referencia):** [MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md](./MATEMATIKAI_MODELL_ES_ALGORITMUSOK.md)
 
 ---
@@ -155,6 +155,8 @@ src/
 
 ## 6. Architektúra változásnapló
 
+- **`v2.6.0` (2026-12-13) — Játékos tanulás 1. kör (Sztori-kártyák & Élő Küldetés-motor):**
+  - Új központi tartalom- és predikátum-modul (`src/data/playfulGuides.ts`) és `LessonPlayfulCard.tsx` komponens mind a 46 leckéhez, szanitizált `localStorage` mentéssel (`geomuhely-missions-v1`). Vitest tesztkészlet **22** tesztre bővítve.
 - **`v2.5.1` (2026-12-10) — Cloudflare Workers Static Assets (`wrangler.jsonc`) & `.node-version`:**
   - Hozzáadva a `wrangler.jsonc` (`assets.directory: "./dist"`, `not_found_handling: "single-page-application"`, `observability` logs & traces) és `.node-version` (`22`), plusz a projekt-lokális `wrangler` `devDependency` az automatikus GitHub → Cloudflare Workers Builds deployhoz.
 - **`v2.5.0` (2026-11-25) — Lazy-loaded Fogalomgyűjtemény (`#glossary`):**

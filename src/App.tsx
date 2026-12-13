@@ -8,8 +8,10 @@ import { getLessonById } from './data/lessons'
 import {
   clearAllLocalData,
   loadCompletedLessons,
+  loadCompletedMissions,
   loadDarkMode,
   saveCompletedLessons,
+  saveCompletedMissions,
   saveDarkMode,
 } from './services/storage/progressStorage'
 
@@ -40,11 +42,18 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const [completedIds, setCompletedIds] = useState<string[]>(() => loadCompletedLessons())
+  const [completedMissionIds, setCompletedMissionIds] = useState<string[]>(() =>
+    loadCompletedMissions()
+  )
   const [darkMode, setDarkMode] = useState<boolean>(() => loadDarkMode())
 
   useEffect(() => {
     saveCompletedLessons(completedIds)
   }, [completedIds])
+
+  useEffect(() => {
+    saveCompletedMissions(completedMissionIds)
+  }, [completedMissionIds])
 
   useEffect(() => {
     saveDarkMode(darkMode)
@@ -88,9 +97,25 @@ export default function App() {
     setCompletedIds((prev) => (prev.includes(id) ? prev : [...prev, id]))
   }
 
+  const markMissionsCompleted = (keys: string[]) => {
+    if (keys.length === 0) return
+    setCompletedMissionIds((prev) => {
+      const next = new Set(prev)
+      let changed = false
+      for (const k of keys) {
+        if (!next.has(k)) {
+          next.add(k)
+          changed = true
+        }
+      }
+      return changed ? Array.from(next) : prev
+    })
+  }
+
   const handleClearLocalData = () => {
     clearAllLocalData()
     setCompletedIds([])
+    setCompletedMissionIds([])
     setDarkMode(false)
   }
 
@@ -206,8 +231,10 @@ export default function App() {
               key={activeLesson.id}
               lesson={activeLesson}
               isCompleted={completedIds.includes(activeLesson.id)}
+              completedMissionIds={completedMissionIds}
               darkMode={darkMode}
               onMarkCompleted={markCompleted}
+              onCompleteMissions={markMissionsCompleted}
               onSelectLesson={selectLesson}
               onSelectHome={selectHome}
             />

@@ -32,17 +32,21 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CATEGORIES } from '../data/categories'
 import { getLessonById, LESSONS } from '../data/lessons'
+import { LESSON_PLAYFUL_GUIDES } from '../data/playfulGuides'
 import type { Lesson, Measurement, Vec2 } from '../types/geometry'
 import { exportDiagramToPdf, exportDiagramToSvg } from '../utils/exportDiagram'
 import { GeometryCanvas } from './GeometryCanvas'
+import { LessonPlayfulCard } from './LessonPlayfulCard'
 import { MathBlock, RichMathText } from './MathText'
 import { Viewport3D } from './Viewport3D'
 
 interface LessonWorkspaceProps {
   lesson: Lesson
   isCompleted: boolean
+  completedMissionIds: string[]
   darkMode: boolean
   onMarkCompleted: (id: string) => void
+  onCompleteMissions: (keys: string[]) => void
   onSelectLesson: (id: string) => void
   onSelectHome: () => void
 }
@@ -65,8 +69,10 @@ const MEASUREMENT_STYLES: Record<NonNullable<Measurement['accent']>, string> = {
 export function LessonWorkspace({
   lesson,
   isCompleted,
+  completedMissionIds,
   darkMode,
   onMarkCompleted,
+  onCompleteMissions,
   onSelectLesson,
   onSelectHome,
 }: LessonWorkspaceProps) {
@@ -77,6 +83,8 @@ export function LessonWorkspace({
   const [currentStep, setCurrentStep] = useState<number>(maxStep)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
   const [extraValue, setExtraValue] = useState<number>(lesson.extraSlider?.defaultValue ?? 0)
+  const [hasMovedPoint, setHasMovedPoint] = useState<boolean>(false)
+  const [hasMovedSlider, setHasMovedSlider] = useState<boolean>(false)
   const [resetTrigger, setResetTrigger] = useState<number>(0)
   const [showConstruction, setShowConstruction] = useState<boolean>(true)
   const [showLabels, setShowLabels] = useState<boolean>(true)
@@ -174,8 +182,46 @@ export function LessonWorkspace({
   )
 
   const measurements = is3D ? scene3D.measurements : scene2D.measurements
+  const playfulGuide = LESSON_PLAYFUL_GUIDES[lesson.id]
+
+  // Live auto-evaluation of interactive hands-on canvas missions
+  useEffect(() => {
+    if (!playfulGuide) return
+    const ctx = {
+      points: safePoints,
+      extraValue,
+      measurements,
+      currentStep,
+      maxStep,
+      hasMovedPoint,
+      hasMovedSlider,
+    }
+    const newlyDone: string[] = []
+    for (const mission of playfulGuide.missions) {
+      const key = `${lesson.id}:${mission.id}`
+      if (!completedMissionIds.includes(key) && mission.check(ctx)) {
+        newlyDone.push(key)
+      }
+    }
+    if (newlyDone.length > 0) {
+      onCompleteMissions(newlyDone)
+    }
+  }, [
+    playfulGuide,
+    lesson.id,
+    safePoints,
+    extraValue,
+    measurements,
+    currentStep,
+    maxStep,
+    hasMovedPoint,
+    hasMovedSlider,
+    completedMissionIds,
+    onCompleteMissions,
+  ])
 
   const handlePointChange = (id: string, nextPos: Vec2) => {
+    setHasMovedPoint(true)
     setPoints((prev) => ({ ...prev, [id]: nextPos }))
   }
 
@@ -378,6 +424,16 @@ export function LessonWorkspace({
           </div>
         )}
       </header>
+
+      {/* Everyday Real-World Story Hook + Live Auto-Verified Missions */}
+      {playfulGuide && (
+        <LessonPlayfulCard
+          guide={playfulGuide}
+          lessonId={lesson.id}
+          completedMissionIds={completedMissionIds}
+          darkMode={darkMode}
+        />
+      )}
 
       {/* Main Interactive Drafting Board Card (supports true Fullscreen mode!) */}
       <section
@@ -621,7 +677,10 @@ export function LessonWorkspace({
               max={lesson.extraSlider.max}
               step={lesson.extraSlider.step}
               value={extraValue}
-              onChange={(e) => setExtraValue(Number(e.target.value))}
+              onChange={(e) => {
+                setHasMovedSlider(true)
+                setExtraValue(Number(e.target.value))
+              }}
               className="w-full sm:w-64 accent-amber-600 cursor-pointer"
             />
           </div>

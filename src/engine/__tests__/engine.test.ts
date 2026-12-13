@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { GLOSSARY_ENTRIES } from '../../data/glossary'
-import { getLessonById } from '../../data/lessons'
+import { getLessonById, LESSONS } from '../../data/lessons'
 import { NAT_3D_LESSONS } from '../../data/lessons/nat3dSolids'
 import { NAT_3D_EXTENDED_LESSONS } from '../../data/lessons/nat3dSolidsExtended'
 import { classifyAngleHu, NAT_INTRO_LESSONS } from '../../data/lessons/natIntroFoundations'
 import { NAT_PLANE_FIGURE_LESSONS } from '../../data/lessons/natPlaneFigures'
+import { LESSON_PLAYFUL_GUIDES } from '../../data/playfulGuides'
 import { computeZoomAroundPoint } from '../../hooks/useCanvasZoom'
-import { sanitizeCompletedLessons } from '../../services/storage/progressStorage'
+import {
+  sanitizeCompletedLessons,
+  sanitizeCompletedMissions,
+} from '../../services/storage/progressStorage'
 import { math2d, math3d, solver } from '../index'
 
 describe('engine/math2d', () => {
@@ -341,5 +345,55 @@ describe('Glossary referential integrity (Fogalomgyűjtemény)', () => {
         expect(entry.formula.includes('\b') || entry.formula.includes('\t')).toBe(false)
       }
     }
+  })
+})
+
+describe('Playful real-world stories & live interactive missions', () => {
+  it('provides an everyday story and at least 2 missions for every single lesson (all 46)', () => {
+    expect(LESSONS.length).toBeGreaterThanOrEqual(46)
+    for (const lesson of LESSONS) {
+      const guide = LESSON_PLAYFUL_GUIDES[lesson.id]
+      expect(guide, `Missing playful guide for lesson "${lesson.id}"`).toBeDefined()
+      expect(guide.hookTitle.length).toBeGreaterThan(5)
+      expect(guide.story.length).toBeGreaterThan(20)
+      expect(guide.missions.length).toBeGreaterThanOrEqual(2)
+      expect(guide.story.includes('\b') || guide.story.includes('\t')).toBe(false)
+    }
+  })
+
+  it('auto-detects live mission completions accurately and sanitizes stored mission keys', () => {
+    const angleGuide = LESSON_PLAYFUL_GUIDES['angles-and-types']
+    const baseCtx = {
+      points: {},
+      extraValue: 90,
+      measurements: [],
+      currentStep: 2,
+      maxStep: 2,
+      hasMovedPoint: false,
+      hasMovedSlider: true,
+    }
+    expect(angleGuide.missions[0].check(baseCtx)).toBe(true) // 90° right angle
+    expect(angleGuide.missions[1].check({ ...baseCtx, extraValue: 240 })).toBe(true) // reflex angle
+
+    const conicLesson = NAT_3D_LESSONS.find((l) => l.id === 'conic-sections-3d')!
+    const conicGuide = LESSON_PLAYFUL_GUIDES['conic-sections-3d']
+    const hypScene = conicLesson.buildScene3D!(72)
+    expect(
+      conicGuide.missions[1].check({
+        ...baseCtx,
+        extraValue: 72,
+        measurements: hypScene.measurements,
+      })
+    ).toBe(true)
+
+    expect(
+      sanitizeCompletedMissions([
+        'angles-and-types:ang-90',
+        'angles-and-types:ang-90',
+        'bad-no-colon',
+        '<script>:xss',
+        42,
+      ])
+    ).toEqual(['angles-and-types:ang-90'])
   })
 })
